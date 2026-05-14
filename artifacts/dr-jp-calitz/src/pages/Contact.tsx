@@ -1,9 +1,11 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { MapPin, Phone, Mail, Clock, AlertTriangle } from "lucide-react";
+import emailjs from "@emailjs/browser";
+import { MapPin, Phone, Mail, Clock, AlertTriangle, CheckCircle2 } from "lucide-react";
 import foto5 from "@assets/foto_5_1778748355280.jpg";
 import { Button } from "@/components/ui/button";
 import {
@@ -26,9 +28,15 @@ const formSchema = z.object({
   message: z.string().min(10, "Message must be at least 10 characters"),
 });
 
+const SERVICE_ID  = import.meta.env.VITE_EMAILJS_SERVICE_ID  as string;
+const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID as string;
+const PUBLIC_KEY  = import.meta.env.VITE_EMAILJS_PUBLIC_KEY  as string;
+
 export default function Contact() {
   const { toast } = useToast();
-  
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -39,14 +47,32 @@ export default function Contact() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    // In a real app, this would submit to an API
-    console.log(values);
-    toast({
-      title: "Message Sent",
-      description: "Thank you for contacting us. We will get back to you shortly.",
-    });
-    form.reset();
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    setIsSubmitting(true);
+    try {
+      await emailjs.send(
+        SERVICE_ID,
+        TEMPLATE_ID,
+        {
+          from_name:  values.fullName,
+          from_email: values.email,
+          phone:      values.phone,
+          message:    values.message,
+          to_email:   "drjpcalitz.ortho@gmail.com",
+        },
+        { publicKey: PUBLIC_KEY }
+      );
+      setIsSuccess(true);
+      form.reset();
+    } catch {
+      toast({
+        title: "Sending failed",
+        description: "Please try again or call 012 885 1818 directly.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -181,85 +207,113 @@ export default function Contact() {
           >
             <div className="bg-[#F2EFEB] p-8 md:p-10 rounded-2xl shadow-[var(--shadow-warm)]">
               <h3 className="text-2xl font-serif text-[#9C8B7A] mb-8">Send an Enquiry</h3>
-              
-              <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                  <FormField
-                    control={form.control}
-                    name="fullName"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-foreground">Full Name</FormLabel>
-                        <FormControl>
-                          <Input placeholder="Enter your full name" className="bg-white" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+              {isSuccess ? (
+                <div className="flex flex-col items-center justify-center py-16 text-center gap-6">
+                  <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
+                    <CheckCircle2 className="w-8 h-8 text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="text-xl font-serif text-[#9C8B7A] mb-2">Enquiry Sent</h4>
+                    <p className="text-foreground/70 leading-relaxed">
+                      Thank you for reaching out. Dr Calitz's team will be in touch with you shortly.
+                    </p>
+                  </div>
+                  <Button
+                    variant="outline"
+                    className="rounded-full border-primary text-primary hover:bg-primary/5 mt-2"
+                    onClick={() => setIsSuccess(false)}
+                  >
+                    Send another enquiry
+                  </Button>
+                </div>
+              ) : (
+                <Form {...form}>
+                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                     <FormField
                       control={form.control}
-                      name="email"
+                      name="fullName"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-foreground">Email Address</FormLabel>
+                          <FormLabel className="text-foreground">Full Name</FormLabel>
                           <FormControl>
-                            <Input placeholder="Enter your email" type="email" className="bg-white" {...field} />
+                            <Input placeholder="Enter your full name" className="bg-white" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
                       )}
                     />
                     
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <FormField
+                        control={form.control}
+                        name="email"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-foreground">Email Address</FormLabel>
+                            <FormControl>
+                              <Input placeholder="Enter your email" type="email" className="bg-white" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      
+                      <FormField
+                        control={form.control}
+                        name="phone"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-foreground">Phone Number</FormLabel>
+                            <FormControl>
+                              <Input placeholder="Enter your phone number" type="tel" className="bg-white" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                    </div>
+
                     <FormField
                       control={form.control}
-                      name="phone"
+                      name="message"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-foreground">Phone Number</FormLabel>
+                          <FormLabel className="text-foreground">Message</FormLabel>
                           <FormControl>
-                            <Input placeholder="Enter your phone number" type="tel" className="bg-white" {...field} />
+                            <Textarea 
+                              placeholder="How can we help you?" 
+                              className="min-h-[150px] bg-white resize-y" 
+                              {...field} 
+                            />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
                       )}
                     />
-                  </div>
 
-                  <FormField
-                    control={form.control}
-                    name="message"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-foreground">Message</FormLabel>
-                        <FormControl>
-                          <Textarea 
-                            placeholder="How can we help you?" 
-                            className="min-h-[150px] bg-white resize-y" 
-                            {...field} 
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                    <Button
+                      type="submit"
+                      size="lg"
+                      disabled={isSubmitting}
+                      className="w-full rounded-full bg-primary text-white hover:bg-primary/90 h-14 text-lg disabled:opacity-60"
+                    >
+                      {isSubmitting ? "Sending…" : "Submit Enquiry"}
+                    </Button>
+                  </form>
+                </Form>
+              )}
 
-                  <Button type="submit" size="lg" className="w-full rounded-full bg-primary text-white hover:bg-primary/90 h-14 text-lg">
-                    Submit Enquiry
-                  </Button>
-                </form>
-              </Form>
-
-              <div className="mt-8 text-center pt-8 border-t border-border">
-                <p className="text-foreground/70 mb-4">Not sure what you need?</p>
-                <Link href="/services">
-                  <Button variant="link" className="text-primary hover:text-primary/80">
-                    View our services before booking →
-                  </Button>
-                </Link>
-              </div>
+              {!isSuccess && (
+                <div className="mt-8 text-center pt-8 border-t border-border">
+                  <p className="text-foreground/70 mb-4">Not sure what you need?</p>
+                  <Link href="/services">
+                    <Button variant="link" className="text-primary hover:text-primary/80">
+                      View our services before booking →
+                    </Button>
+                  </Link>
+                </div>
+              )}
             </div>
           </motion.div>
         </div>
