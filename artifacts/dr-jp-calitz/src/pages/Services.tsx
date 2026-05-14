@@ -1,3 +1,4 @@
+import { useState, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { Activity, Bone, Scissors, PersonStanding, Move, HeartPulse } from "lucide-react";
@@ -101,6 +102,28 @@ const services = [
 ];
 
 export default function Services() {
+  const [activeId, setActiveId] = useState<string>(services[0].id);
+
+  const scrollTo = useCallback((id: string) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, []);
+
+  useEffect(() => {
+    const observers: IntersectionObserver[] = [];
+    services.forEach(s => {
+      const el = document.getElementById(s.id);
+      if (!el) return;
+      const obs = new IntersectionObserver(
+        ([entry]) => { if (entry.isIntersecting) setActiveId(s.id); },
+        { rootMargin: "-20% 0px -60% 0px", threshold: 0 }
+      );
+      obs.observe(el);
+      observers.push(obs);
+    });
+    return () => observers.forEach(o => o.disconnect());
+  }, []);
+
   return (
     <div className="min-h-screen pt-24 pb-20 bg-background">
       <SEO 
@@ -141,13 +164,17 @@ export default function Services() {
         <div className="xl:hidden max-w-5xl mx-auto mb-10 -mt-4">
           <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
             {services.map(s => (
-              <a
+              <button
                 key={s.id}
-                href={`#${s.id}`}
-                className="shrink-0 px-4 py-2 rounded-full border border-[#C4A882] text-[#9C8B7A] text-sm font-medium hover:bg-[#C4A882]/10 transition-colors whitespace-nowrap"
+                onClick={() => scrollTo(s.id)}
+                className={`shrink-0 px-4 py-2 rounded-full border text-sm font-medium transition-all duration-200 whitespace-nowrap ${
+                  activeId === s.id
+                    ? "bg-primary border-primary text-white shadow-sm"
+                    : "border-[#C4A882] text-[#9C8B7A] hover:bg-[#C4A882]/10"
+                }`}
               >
                 {s.title}
-              </a>
+              </button>
             ))}
           </div>
         </div>
@@ -157,16 +184,25 @@ export default function Services() {
           <aside className="hidden xl:block w-56 shrink-0">
             <div className="sticky top-28 space-y-1">
               <p className="label-text text-xs text-[#C4A882] mb-4 tracking-widest uppercase">Services</p>
-              {services.map(s => (
-                <a
-                  key={s.id}
-                  href={`#${s.id}`}
-                  className="group flex items-start gap-2.5 py-2.5 px-3 rounded-lg text-sm text-foreground/70 hover:text-[#9C8B7A] hover:bg-[#F2EFEB] transition-all duration-200 leading-snug"
-                >
-                  <span className="mt-1.5 w-1 h-1 rounded-full bg-[#C4A882] shrink-0 opacity-60 group-hover:opacity-100 transition-opacity"></span>
-                  {s.title}
-                </a>
-              ))}
+              {services.map(s => {
+                const isActive = activeId === s.id;
+                return (
+                  <button
+                    key={s.id}
+                    onClick={() => scrollTo(s.id)}
+                    className={`w-full text-left flex items-start gap-2.5 py-2.5 px-3 rounded-lg text-sm transition-all duration-200 leading-snug ${
+                      isActive
+                        ? "bg-[#F2EFEB] text-primary font-semibold"
+                        : "text-foreground/60 hover:text-[#9C8B7A] hover:bg-[#F2EFEB]/60"
+                    }`}
+                  >
+                    <span className={`mt-1.5 w-1.5 h-1.5 rounded-full shrink-0 transition-all duration-200 ${
+                      isActive ? "bg-primary scale-125" : "bg-[#C4A882] opacity-50"
+                    }`}></span>
+                    {s.title}
+                  </button>
+                );
+              })}
             </div>
           </aside>
 
