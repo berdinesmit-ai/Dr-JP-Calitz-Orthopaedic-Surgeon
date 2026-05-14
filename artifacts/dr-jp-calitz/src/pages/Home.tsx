@@ -154,7 +154,7 @@ export default function Home() {
                   src={service.print}
                   alt=""
                   aria-hidden="true"
-                  className="absolute bottom-0 right-0 w-28 h-28 object-contain opacity-[0.08] pointer-events-none select-none translate-x-2 translate-y-2"
+                  className="absolute bottom-0 right-0 w-32 h-32 object-contain opacity-[0.18] pointer-events-none select-none translate-x-3 translate-y-3"
                 />
                 <h3 className="text-xl font-serif text-[#9C8B7A] mb-4">{service.title}</h3>
                 <p className="text-foreground/80 leading-relaxed mb-8 flex-grow">

@@ -142,10 +142,10 @@ export default function About() {
                 ].map((p, i) => (
                   <div
                     key={i}
-                    className="shrink-0 bg-white border border-[#D4D0CC] shadow-[0_4px_16px_rgba(156,139,122,0.10)] rounded-sm p-2 flex items-center justify-center"
-                    style={{ width: 90, height: 90 }}
+                    className="shrink-0 bg-white border border-[#C4B8B0] shadow-[0_6px_20px_rgba(156,139,122,0.18)] rounded-sm p-2.5 flex items-center justify-center"
+                    style={{ width: 110, height: 110 }}
                   >
-                    <img src={p.src} alt={p.alt} className="max-h-full max-w-full object-contain" />
+                    <img src={p.src} alt={p.alt} className="max-h-full max-w-full object-contain drop-shadow-sm" />
                   </div>
                 ))}
               </div>

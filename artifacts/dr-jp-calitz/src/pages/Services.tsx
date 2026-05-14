@@ -137,7 +137,40 @@ export default function Services() {
           </motion.div>
         </div>
 
-        <div className="max-w-5xl mx-auto space-y-16">
+        {/* Mobile / tablet: horizontal pill strip */}
+        <div className="xl:hidden max-w-5xl mx-auto mb-10 -mt-4">
+          <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+            {services.map(s => (
+              <a
+                key={s.id}
+                href={`#${s.id}`}
+                className="shrink-0 px-4 py-2 rounded-full border border-[#C4A882] text-[#9C8B7A] text-sm font-medium hover:bg-[#C4A882]/10 transition-colors whitespace-nowrap"
+              >
+                {s.title}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div className="max-w-6xl mx-auto flex gap-12 items-start">
+          {/* Desktop sticky sidebar */}
+          <aside className="hidden xl:block w-56 shrink-0">
+            <div className="sticky top-28 space-y-1">
+              <p className="label-text text-xs text-[#C4A882] mb-4 tracking-widest uppercase">Services</p>
+              {services.map(s => (
+                <a
+                  key={s.id}
+                  href={`#${s.id}`}
+                  className="group flex items-start gap-2.5 py-2.5 px-3 rounded-lg text-sm text-foreground/70 hover:text-[#9C8B7A] hover:bg-[#F2EFEB] transition-all duration-200 leading-snug"
+                >
+                  <span className="mt-1.5 w-1 h-1 rounded-full bg-[#C4A882] shrink-0 opacity-60 group-hover:opacity-100 transition-opacity"></span>
+                  {s.title}
+                </a>
+              ))}
+            </div>
+          </aside>
+
+          <div className="flex-1 space-y-16">
           {services.map((service, index) => (
             <motion.section
               key={service.id}
@@ -175,16 +208,17 @@ export default function Services() {
                     </ul>
                   </div>
                 </div>
-                <div className="hidden lg:flex items-center justify-center bg-background/60 border-l border-border/30 p-6">
+                <div className="hidden lg:flex items-center justify-center bg-[#F2EFEB] border-l border-[#D4CECA] p-8">
                   <img
                     src={service.print}
                     alt={service.printAlt}
-                    className="max-h-[200px] w-auto object-contain opacity-85 drop-shadow-sm"
+                    className="max-h-[220px] w-auto object-contain drop-shadow-md"
                   />
                 </div>
               </div>
             </motion.section>
           ))}
+          </div>
         </div>
 
         <motion.div 
