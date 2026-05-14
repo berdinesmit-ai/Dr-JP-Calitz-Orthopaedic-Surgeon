@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Dr JP Calitz Inc — Orthopaedic Surgeon"
+version = "1.0.0"
+id = "artifacts/dr-jp-calitz"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19474
+
+[services.development]
+run = "pnpm --filter @workspace/dr-jp-calitz run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/dr-jp-calitz", "run", "build" ]
+publicDir = "artifacts/dr-jp-calitz/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19474"
+BASE_PATH = "/"

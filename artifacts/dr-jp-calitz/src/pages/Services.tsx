@@ -1,0 +1,173 @@
+import { motion } from "framer-motion";
+import { Link } from "wouter";
+import { Activity, Bone, Scissors, PersonStanding, Move, HeartPulse } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { SEO } from "@/components/ui/SEO";
+
+const fadeIn = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
+};
+
+const services = [
+  {
+    id: "trauma",
+    title: "Trauma & Fracture Management",
+    icon: <Bone className="w-8 h-8" />,
+    intro: "Dr Calitz has extensive experience in the surgical and non-surgical management of acute orthopaedic trauma across all age groups. This includes complex fracture fixation, dislocations, and soft tissue injuries in both adults and children. Paediatric orthopaedic injuries require specialised consideration of growth plates and developing anatomy — areas in which Dr Calitz is trained and experienced.",
+    bullets: [
+      "Complex fracture fixation (upper and lower limb)",
+      "Paediatric fracture management",
+      "Dislocations and soft tissue injuries",
+      "Post-traumatic rehabilitation coordination"
+    ]
+  },
+  {
+    id: "joint-replacement",
+    title: "Joint Replacement Surgery",
+    icon: <PersonStanding className="w-8 h-8" />,
+    intro: "Dr Calitz performs primary joint replacement surgery of the hip, knee, and shoulder. Using modern implants and surgical techniques, joint replacement aims to relieve pain, restore mobility, and return patients to the activities they value most.",
+    bullets: [
+      "Total Hip Replacement",
+      "Total & Partial Knee Replacement",
+      "Shoulder Replacement"
+    ]
+  },
+  {
+    id: "minimally-invasive",
+    title: "Minimally Invasive Hip Replacement",
+    icon: <Scissors className="w-8 h-8" />,
+    intro: "Dr Calitz has a special interest and dedicated training in minimally invasive hip replacement surgery. The direct anterior approach (DAA) and bikini incision technique offer access to the hip joint without cutting through major muscle groups — resulting in reduced post-operative pain, lower risk of dislocation, and an accelerated return to daily activities.",
+    bullets: [
+      "Direct Anterior Approach (DAA)",
+      "Bikini incision technique",
+      "Reduced soft tissue disruption",
+      "Faster rehabilitation and earlier weight-bearing"
+    ]
+  },
+  {
+    id: "sports-injuries",
+    title: "Sports Injuries",
+    icon: <Activity className="w-8 h-8" />,
+    intro: "Sport and physical activity are central to a healthy lifestyle — and when injuries occur, expert diagnosis and timely treatment make all the difference. Dr Calitz manages a broad spectrum of sports-related orthopaedic conditions with the goal of a safe, complete return to activity and sport.",
+    bullets: [
+      "Ligament injuries (ACL, PCL, MCL)",
+      "Rotator cuff tears and shoulder instability",
+      "Meniscal injuries",
+      "Overuse and tendon conditions",
+      "Return-to-sport rehabilitation planning"
+    ]
+  },
+  {
+    id: "arthroscopic",
+    title: "Arthroscopic Surgery",
+    icon: <Move className="w-8 h-8" />,
+    intro: "Arthroscopy is a minimally invasive surgical technique used to examine and treat problems within a joint through small incisions. Dr Calitz has received advanced arthroscopy training in Europe and Turkey, and performs both knee and shoulder arthroscopic procedures.",
+    bullets: [
+      "Knee arthroscopy (meniscal repair, ligament reconstruction, cartilage procedures)",
+      "Shoulder arthroscopy (rotator cuff repair, labral repair, subacromial decompression)"
+    ]
+  },
+  {
+    id: "degenerative",
+    title: "Degenerative & Arthritic Conditions",
+    icon: <HeartPulse className="w-8 h-8" />,
+    intro: "Degenerative joint conditions such as osteoarthritis are among the most common causes of pain and reduced mobility in adults. Dr Calitz provides a structured, stepwise approach to management — beginning with conservative options and progressing to surgical intervention when clinically indicated.",
+    bullets: [
+      "Osteoarthritis of the hip, knee, and shoulder",
+      "Joint infiltrations and conservative management",
+      "Surgical intervention when non-surgical options are exhausted"
+    ]
+  }
+];
+
+export default function Services() {
+  return (
+    <div className="min-h-screen pt-24 pb-20 bg-background">
+      <SEO 
+        title="Orthopaedic Services in Pretoria | Dr JP Calitz"
+        description="Comprehensive orthopaedic services including minimally invasive hip surgery, trauma management, and sports injuries."
+      />
+
+      <div className="container mx-auto px-4 md:px-6">
+        <motion.div 
+          initial="hidden"
+          animate="visible"
+          variants={fadeIn}
+          className="max-w-4xl mx-auto text-center mb-16"
+        >
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif text-[#9C8B7A] mb-6">
+            Orthopaedic Services in Pretoria
+          </h1>
+          <p className="text-lg text-foreground/80 leading-relaxed max-w-3xl mx-auto">
+            At Dr JP Calitz Inc, we offer a comprehensive range of orthopaedic services underpinned by fellowship-level surgical training, advanced international experience, and a commitment to evidence-based practice.
+          </p>
+        </motion.div>
+
+        <div className="max-w-5xl mx-auto space-y-16">
+          {services.map((service, index) => (
+            <motion.section
+              key={service.id}
+              id={service.id}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-100px" }}
+              variants={{
+                hidden: { opacity: 0, y: 30 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.1 } }
+              }}
+              className="bg-card rounded-2xl p-8 md:p-12 shadow-[var(--shadow-warm)] border-t-4 border-[#C4A882]"
+            >
+              <div className="flex flex-col md:flex-row gap-8 items-start">
+                <div className="shrink-0 p-4 bg-background rounded-full text-primary border border-border">
+                  {service.icon}
+                </div>
+                <div className="space-y-6 flex-1">
+                  <h2 className="text-3xl font-serif text-[#9C8B7A] pb-4 border-b border-border/50">
+                    {service.title}
+                  </h2>
+                  <p className="text-lg text-foreground/80 leading-relaxed">
+                    {service.intro}
+                  </p>
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 pt-4">
+                    {service.bullets.map((bullet, i) => (
+                      <li key={i} className="flex items-start gap-3 text-foreground/80">
+                        <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0 mt-2"></span>
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </motion.section>
+          ))}
+        </div>
+
+        <motion.div 
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={fadeIn}
+          className="max-w-4xl mx-auto mt-24 text-center p-12 bg-[#2C2825] rounded-2xl text-white shadow-xl"
+        >
+          <h3 className="text-3xl font-serif text-[#C4A882] mb-6">Take the Next Step Towards Recovery</h3>
+          <p className="text-white/80 mb-8 max-w-2xl mx-auto text-lg">
+            Schedule a consultation with Dr Calitz to discuss your condition and explore the best treatment options tailored to your needs.
+          </p>
+          <div className="flex flex-col sm:flex-row justify-center gap-4">
+            <Link href="/contact">
+              <Button size="lg" className="rounded-full bg-primary text-white hover:bg-primary/90 h-14 px-8 text-base w-full sm:w-auto">
+                Book a Consultation
+              </Button>
+            </Link>
+            <Link href="/about">
+              <Button size="lg" variant="outline" className="rounded-full border-white/30 text-white hover:bg-white/10 h-14 px-8 text-base bg-transparent w-full sm:w-auto">
+                Meet Dr Calitz
+              </Button>
+            </Link>
+          </div>
+        </motion.div>
+      </div>
+    </div>
+  );
+}
