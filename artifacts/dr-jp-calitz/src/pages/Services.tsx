@@ -4,6 +4,12 @@ import { Activity, Bone, Scissors, PersonStanding, Move, HeartPulse } from "luci
 import { Button } from "@/components/ui/button";
 import { SEO } from "@/components/ui/SEO";
 import foto2 from "@assets/foto_2_1778748355277.jpg";
+import printHand from "@assets/06-Hand_3-4-Ratio_1778748790962.jpg";
+import printKneeJoint from "@assets/07-Knee-Joint_1-1-Ratio_1778748790964.jpg";
+import printPelvis from "@assets/08-Pelvis_1-1-Ratio_1778748790965.jpg";
+import printKneeJoints from "@assets/17-Knee-Joints_1-1-Ratio_1778748790983.jpg";
+import printScapula from "@assets/10-Scapula_1-1-Ratio_1778748790968.jpg";
+import printSpine from "@assets/14-Spine-Front_1-1-Ratio_1778748790972.jpg";
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -15,6 +21,8 @@ const services = [
     id: "trauma",
     title: "Trauma & Fracture Management",
     icon: <Bone className="w-8 h-8" />,
+    print: printHand,
+    printAlt: "Watercolour anatomical illustration of hand bones",
     intro: "Dr Calitz has extensive experience in the surgical and non-surgical management of acute orthopaedic trauma across all age groups. This includes complex fracture fixation, dislocations, and soft tissue injuries in both adults and children. Paediatric orthopaedic injuries require specialised consideration of growth plates and developing anatomy — areas in which Dr Calitz is trained and experienced.",
     bullets: [
       "Complex fracture fixation (upper and lower limb)",
@@ -27,6 +35,8 @@ const services = [
     id: "joint-replacement",
     title: "Joint Replacement Surgery",
     icon: <PersonStanding className="w-8 h-8" />,
+    print: printKneeJoint,
+    printAlt: "Watercolour anatomical illustration of knee joint",
     intro: "Dr Calitz performs primary joint replacement surgery of the hip, knee, and shoulder. Using modern implants and surgical techniques, joint replacement aims to relieve pain, restore mobility, and return patients to the activities they value most.",
     bullets: [
       "Total Hip Replacement",
@@ -38,6 +48,8 @@ const services = [
     id: "minimally-invasive",
     title: "Minimally Invasive Hip Replacement",
     icon: <Scissors className="w-8 h-8" />,
+    print: printPelvis,
+    printAlt: "Watercolour anatomical illustration of pelvis",
     intro: "Dr Calitz has a special interest and dedicated training in minimally invasive hip replacement surgery. The direct anterior approach (DAA) and bikini incision technique offer access to the hip joint without cutting through major muscle groups — resulting in reduced post-operative pain, lower risk of dislocation, and an accelerated return to daily activities.",
     bullets: [
       "Direct Anterior Approach (DAA)",
@@ -50,6 +62,8 @@ const services = [
     id: "sports-injuries",
     title: "Sports Injuries",
     icon: <Activity className="w-8 h-8" />,
+    print: printKneeJoints,
+    printAlt: "Watercolour anatomical illustration of knee joints",
     intro: "Sport and physical activity are central to a healthy lifestyle — and when injuries occur, expert diagnosis and timely treatment make all the difference. Dr Calitz manages a broad spectrum of sports-related orthopaedic conditions with the goal of a safe, complete return to activity and sport.",
     bullets: [
       "Ligament injuries (ACL, PCL, MCL)",
@@ -63,6 +77,8 @@ const services = [
     id: "arthroscopic",
     title: "Arthroscopic Surgery",
     icon: <Move className="w-8 h-8" />,
+    print: printScapula,
+    printAlt: "Watercolour anatomical illustration of scapula",
     intro: "Arthroscopy is a minimally invasive surgical technique used to examine and treat problems within a joint through small incisions. Dr Calitz has received advanced arthroscopy training in Europe and Turkey, and performs both knee and shoulder arthroscopic procedures.",
     bullets: [
       "Knee arthroscopy (meniscal repair, ligament reconstruction, cartilage procedures)",
@@ -73,6 +89,8 @@ const services = [
     id: "degenerative",
     title: "Degenerative & Arthritic Conditions",
     icon: <HeartPulse className="w-8 h-8" />,
+    print: printSpine,
+    printAlt: "Watercolour anatomical illustration of spine",
     intro: "Degenerative joint conditions such as osteoarthritis are among the most common causes of pain and reduced mobility in adults. Dr Calitz provides a structured, stepwise approach to management — beginning with conservative options and progressing to surgical intervention when clinically indicated.",
     bullets: [
       "Osteoarthritis of the hip, knee, and shoulder",
@@ -131,27 +149,38 @@ export default function Services() {
                 hidden: { opacity: 0, y: 30 },
                 visible: { opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.1 } }
               }}
-              className="bg-card rounded-2xl p-8 md:p-12 shadow-[var(--shadow-warm)] border-t-4 border-[#C4A882]"
+              className="bg-card rounded-2xl shadow-[var(--shadow-warm)] border-t-4 border-[#C4A882] overflow-hidden"
             >
-              <div className="flex flex-col md:flex-row gap-8 items-start">
-                <div className="shrink-0 p-4 bg-background rounded-full text-primary border border-border">
-                  {service.icon}
+              <div className="grid grid-cols-1 lg:grid-cols-[1fr_220px] gap-0">
+                <div className="p-8 md:p-12 space-y-6">
+                  <div className="flex items-center gap-4">
+                    <div className="shrink-0 p-3 bg-background rounded-full text-primary border border-border">
+                      {service.icon}
+                    </div>
+                    <h2 className="text-3xl font-serif text-[#9C8B7A]">
+                      {service.title}
+                    </h2>
+                  </div>
+                  <div className="border-t border-border/40 pt-6 space-y-6">
+                    <p className="text-lg text-foreground/80 leading-relaxed">
+                      {service.intro}
+                    </p>
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
+                      {service.bullets.map((bullet, i) => (
+                        <li key={i} className="flex items-start gap-3 text-foreground/80">
+                          <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0 mt-2"></span>
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
-                <div className="space-y-6 flex-1">
-                  <h2 className="text-3xl font-serif text-[#9C8B7A] pb-4 border-b border-border/50">
-                    {service.title}
-                  </h2>
-                  <p className="text-lg text-foreground/80 leading-relaxed">
-                    {service.intro}
-                  </p>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 pt-4">
-                    {service.bullets.map((bullet, i) => (
-                      <li key={i} className="flex items-start gap-3 text-foreground/80">
-                        <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0 mt-2"></span>
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
+                <div className="hidden lg:flex items-center justify-center bg-background/60 border-l border-border/30 p-6">
+                  <img
+                    src={service.print}
+                    alt={service.printAlt}
+                    className="max-h-[200px] w-auto object-contain opacity-85 drop-shadow-sm"
+                  />
                 </div>
               </div>
             </motion.section>

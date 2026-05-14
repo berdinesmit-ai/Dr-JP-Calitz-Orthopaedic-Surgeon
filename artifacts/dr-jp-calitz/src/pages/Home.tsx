@@ -5,6 +5,12 @@ import { Button } from "@/components/ui/button";
 import { SEO } from "@/components/ui/SEO";
 import foto3 from "@assets/foto_3_1778748355278.jpg";
 import foto4 from "@assets/foto_4_1778748355279.jpg";
+import printHand from "@assets/06-Hand_3-4-Ratio_1778748790962.jpg";
+import printKneeJoint from "@assets/07-Knee-Joint_1-1-Ratio_1778748790964.jpg";
+import printPelvis from "@assets/08-Pelvis_1-1-Ratio_1778748790965.jpg";
+import printKneeJoints from "@assets/17-Knee-Joints_1-1-Ratio_1778748790983.jpg";
+import printScapula from "@assets/10-Scapula_1-1-Ratio_1778748790968.jpg";
+import printSpine from "@assets/14-Spine-Front_1-1-Ratio_1778748790972.jpg";
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -126,30 +132,12 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
-              {
-                title: "Trauma & Fracture Management",
-                desc: "Surgical and non-surgical care for adult and paediatric fractures, dislocations, and soft tissue injuries."
-              },
-              {
-                title: "Joint Replacement Surgery",
-                desc: "Primary hip, knee, and shoulder replacement using modern implants and techniques to restore mobility and function."
-              },
-              {
-                title: "Minimally Invasive Hip Surgery",
-                desc: "Specialised hip replacement via the direct anterior approach (DAA) and bikini incision for faster recovery with less disruption."
-              },
-              {
-                title: "Sports Injuries",
-                desc: "Diagnosis and treatment of ligament, tendon, and cartilage injuries with a goal of safe return to sport."
-              },
-              {
-                title: "Arthroscopic Surgery",
-                desc: "Minimally invasive knee and shoulder arthroscopy refined through advanced international training."
-              },
-              {
-                title: "Degenerative & Arthritic Conditions",
-                desc: "Structured, evidence-based management from conservative care through to surgical intervention."
-              }
+              { title: "Trauma & Fracture Management", desc: "Surgical and non-surgical care for adult and paediatric fractures, dislocations, and soft tissue injuries.", print: printHand },
+              { title: "Joint Replacement Surgery", desc: "Primary hip, knee, and shoulder replacement using modern implants and techniques to restore mobility and function.", print: printKneeJoint },
+              { title: "Minimally Invasive Hip Surgery", desc: "Specialised hip replacement via the direct anterior approach (DAA) and bikini incision for faster recovery with less disruption.", print: printPelvis },
+              { title: "Sports Injuries", desc: "Diagnosis and treatment of ligament, tendon, and cartilage injuries with a goal of safe return to sport.", print: printKneeJoints },
+              { title: "Arthroscopic Surgery", desc: "Minimally invasive knee and shoulder arthroscopy refined through advanced international training.", print: printScapula },
+              { title: "Degenerative & Arthritic Conditions", desc: "Structured, evidence-based management from conservative care through to surgical intervention.", print: printSpine }
             ].map((service, i) => (
               <motion.div
                 key={i}
@@ -160,8 +148,14 @@ export default function Home() {
                   hidden: { opacity: 0, y: 20 },
                   visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: i * 0.1 } }
                 }}
-                className="group p-8 rounded-lg bg-card border-l-4 border-[#C4A882] shadow-[var(--shadow-warm)] hover:shadow-lg transition-all duration-300 flex flex-col h-full"
+                className="group relative p-8 rounded-lg bg-card border-l-4 border-[#C4A882] shadow-[var(--shadow-warm)] hover:shadow-lg transition-all duration-300 flex flex-col h-full overflow-hidden"
               >
+                <img
+                  src={service.print}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute bottom-0 right-0 w-28 h-28 object-contain opacity-[0.08] pointer-events-none select-none translate-x-2 translate-y-2"
+                />
                 <h3 className="text-xl font-serif text-[#9C8B7A] mb-4">{service.title}</h3>
                 <p className="text-foreground/80 leading-relaxed mb-8 flex-grow">
                   {service.desc}

@@ -4,6 +4,11 @@ import { CheckCircle2, GraduationCap, Building2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SEO } from "@/components/ui/SEO";
 import foto1 from "@assets/foto_1_1778748355271.jpg";
+import printSideFoot from "@assets/04-Side-Foot_1-1-Ratio_1778748790954.jpg";
+import printKneeJoint from "@assets/07-Knee-Joint_1-1-Ratio_1778748790964.jpg";
+import printPelvis from "@assets/08-Pelvis_1-1-Ratio_1778748790965.jpg";
+import printScapula from "@assets/10-Scapula_1-1-Ratio_1778748790968.jpg";
+import printSpineSide from "@assets/16-Spine-Side_2-3-Ratio_1778748790981.jpg";
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -117,6 +122,34 @@ export default function About() {
                 ))}
               </ul>
             </div>
+
+            {/* Anatomical prints gallery strip — as hung in the practice */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+              className="py-6"
+            >
+              <p className="label-text text-xs text-[#C4A882] mb-5 tracking-widest uppercase">From the Practice Walls</p>
+              <div className="flex items-end gap-4 overflow-x-auto pb-2 scrollbar-hide">
+                {[
+                  { src: printSideFoot, alt: "Anatomical watercolour — foot bones" },
+                  { src: printKneeJoint, alt: "Anatomical watercolour — knee joint" },
+                  { src: printPelvis, alt: "Anatomical watercolour — pelvis" },
+                  { src: printScapula, alt: "Anatomical watercolour — scapula" },
+                  { src: printSpineSide, alt: "Anatomical watercolour — lumbar spine" },
+                ].map((p, i) => (
+                  <div
+                    key={i}
+                    className="shrink-0 bg-white border border-[#D4D0CC] shadow-[0_4px_16px_rgba(156,139,122,0.10)] rounded-sm p-2 flex items-center justify-center"
+                    style={{ width: 90, height: 90 }}
+                  >
+                    <img src={p.src} alt={p.alt} className="max-h-full max-w-full object-contain" />
+                  </div>
+                ))}
+              </div>
+            </motion.div>
 
             <blockquote className="relative p-8 bg-card rounded-r-xl border-l-4 border-primary italic">
               <p className="text-lg text-foreground/90 leading-relaxed mb-4">
