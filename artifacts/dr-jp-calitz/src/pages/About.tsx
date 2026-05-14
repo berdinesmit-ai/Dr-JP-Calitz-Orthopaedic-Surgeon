@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { CheckCircle2, GraduationCap, Building2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SEO } from "@/components/ui/SEO";
+import foto1 from "@assets/foto_1_1778748355271.jpg";
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -40,10 +41,11 @@ export default function About() {
           >
             <div className="sticky top-32">
               <div className="aspect-[3/4] rounded-2xl overflow-hidden shadow-[var(--shadow-warm)] relative">
-                <div className="absolute inset-0 bg-gradient-to-br from-[#9C8B7A] to-[#2C2825] opacity-90"></div>
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="text-white/50 font-serif text-2xl tracking-widest">[HEADSHOT]</span>
-                </div>
+                <img
+                  src={foto1}
+                  alt="Dr JP Calitz practice reception at Netcare Montana Hospital"
+                  className="absolute inset-0 w-full h-full object-cover object-center"
+                />
               </div>
               
               <div className="mt-8 p-6 bg-card rounded-xl border border-border shadow-sm">

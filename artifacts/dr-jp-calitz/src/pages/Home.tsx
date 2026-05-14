@@ -3,6 +3,8 @@ import { Link } from "wouter";
 import { ChevronDown, GraduationCap, Building2, Award, Activity, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SEO } from "@/components/ui/SEO";
+import foto3 from "@assets/foto_3_1778748355278.jpg";
+import foto4 from "@assets/foto_4_1778748355279.jpg";
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -19,18 +21,14 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className="relative h-[85vh] min-h-[600px] flex items-center justify-center overflow-hidden">
-        {/* Abstract Gradient Background representing the hero image */}
-        <div 
-          className="absolute inset-0 z-0"
-          style={{
-            background: "linear-gradient(135deg, #2C2825 20%, #9C8B7A 70%, #4A9FA8 100%)",
-          }}
-        >
-          {/* Overlay to darken and warm the background */}
-          <div className="absolute inset-0 bg-[#2C2825]/55 mix-blend-multiply"></div>
-          {/* Subtle noise texture */}
-          <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noiseFilter\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.65\' numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noiseFilter)\'/%3E%3C/svg%3E")' }}></div>
-        </div>
+        {/* Practice reception photo as hero background */}
+        <img
+          src={foto3}
+          alt="Dr JP Calitz practice reception at Netcare Montana Hospital"
+          className="absolute inset-0 w-full h-full object-cover object-center z-0"
+        />
+        {/* Warm dark overlay */}
+        <div className="absolute inset-0 bg-[#2C2825]/68 z-0"></div>
 
         <div className="container relative z-10 mx-auto px-4 md:px-6 text-center text-white">
           <motion.div
@@ -188,11 +186,11 @@ export default function Home() {
               variants={fadeIn}
               className="relative aspect-[3/4] lg:aspect-square rounded-2xl overflow-hidden shadow-[var(--shadow-warm)]"
             >
-              {/* Headshot Placeholder */}
-              <div className="absolute inset-0 bg-gradient-to-br from-[#9C8B7A] to-[#2C2825] opacity-90"></div>
-              <div className="absolute inset-0 flex items-center justify-center">
-                <span className="text-white/50 font-serif text-2xl tracking-widest">[HEADSHOT]</span>
-              </div>
+              <img
+                src={foto4}
+                alt="Dr JP Calitz consulting rooms interior"
+                className="absolute inset-0 w-full h-full object-cover object-center"
+              />
             </motion.div>
             
             <motion.div 

@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { Activity, Bone, Scissors, PersonStanding, Move, HeartPulse } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SEO } from "@/components/ui/SEO";
+import foto2 from "@assets/foto_2_1778748355277.jpg";
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -90,19 +91,33 @@ export default function Services() {
       />
 
       <div className="container mx-auto px-4 md:px-6">
-        <motion.div 
-          initial="hidden"
-          animate="visible"
-          variants={fadeIn}
-          className="max-w-4xl mx-auto text-center mb-16"
-        >
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif text-[#9C8B7A] mb-6">
-            Orthopaedic Services in Pretoria
-          </h1>
-          <p className="text-lg text-foreground/80 leading-relaxed max-w-3xl mx-auto">
-            At Dr JP Calitz Inc, we offer a comprehensive range of orthopaedic services underpinned by fellowship-level surgical training, advanced international experience, and a commitment to evidence-based practice.
-          </p>
-        </motion.div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center mb-20 max-w-6xl mx-auto">
+          <motion.div
+            initial="hidden"
+            animate="visible"
+            variants={fadeIn}
+          >
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif text-[#9C8B7A] mb-6">
+              Orthopaedic Services in Pretoria
+            </h1>
+            <p className="text-lg text-foreground/80 leading-relaxed">
+              At Dr JP Calitz Inc, we offer a comprehensive range of orthopaedic services underpinned by fellowship-level surgical training, advanced international experience, and a commitment to evidence-based practice. From managing acute injuries to performing complex reconstructive procedures, patients at Netcare Montana Hospital receive specialist care tailored to their condition, lifestyle, and goals.
+            </p>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="relative rounded-2xl overflow-hidden shadow-[var(--shadow-warm)] aspect-[4/3]"
+          >
+            <img
+              src={foto2}
+              alt="Dr JP Calitz practice reception area"
+              className="w-full h-full object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-gradient-to-tr from-[#2C2825]/20 to-transparent"></div>
+          </motion.div>
+        </div>
 
         <div className="max-w-5xl mx-auto space-y-16">
           {services.map((service, index) => (

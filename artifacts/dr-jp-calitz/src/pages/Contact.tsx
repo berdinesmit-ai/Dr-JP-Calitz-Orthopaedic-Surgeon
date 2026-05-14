@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { MapPin, Phone, Mail, Clock, AlertTriangle } from "lucide-react";
+import foto5 from "@assets/foto_5_1778748355280.jpg";
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -55,12 +56,28 @@ export default function Contact() {
         description="Book a consultation with Dr JP Calitz at Netcare Montana Hospital, Pretoria."
       />
 
+      {/* Practice photo banner */}
+      <motion.div
+        initial={{ opacity: 0, scale: 1.02 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.8 }}
+        className="w-full h-64 md:h-80 overflow-hidden mb-0 relative"
+      >
+        <img
+          src={foto5}
+          alt="Dr JP Calitz waiting room at Netcare Montana Hospital"
+          className="w-full h-full object-cover object-center"
+          style={{ objectPosition: "center 40%" }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background/60"></div>
+      </motion.div>
+
       <div className="container mx-auto px-4 md:px-6">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16 max-w-3xl mx-auto"
+          className="text-center mb-16 max-w-3xl mx-auto pt-10"
         >
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif text-[#9C8B7A] mb-6">
             Contact Dr JP Calitz <br/>
