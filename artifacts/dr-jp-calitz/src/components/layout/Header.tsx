@@ -33,8 +33,8 @@ export function Header() {
       }`}
     >
       <div className="container mx-auto px-4 md:px-6 h-24 flex items-center justify-between">
-        <Link href="/" className="flex-shrink-0">
-          <img src={logoPath} alt="Dr JP Calitz Logo" className="w-[160px] h-auto object-contain" />
+        <Link href="/" className="flex-shrink-0 bg-[#FAF9F7] px-3 py-1 rounded">
+          <img src={logoPath} alt="Dr JP Calitz Logo" className="w-[180px] h-auto object-contain" />
         </Link>
 
         {/* Desktop Nav */}

@@ -8,11 +8,13 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           {/* Brand & Info */}
           <div className="space-y-6">
-            <img 
-              src={logoPath} 
-              alt="Dr JP Calitz Logo" 
-              className="w-[120px] h-auto object-contain opacity-85 brightness-0 invert" 
-            />
+            <div className="inline-block bg-[#FAF9F7] rounded-lg px-4 py-3">
+              <img 
+                src={logoPath} 
+                alt="Dr JP Calitz Logo" 
+                className="w-[150px] h-auto object-contain" 
+              />
+            </div>
             <div className="space-y-3 text-sm text-[#FAF9F7]/80">
               <p>
                 Suite 1, Ground Floor, Consultation Block G<br />
