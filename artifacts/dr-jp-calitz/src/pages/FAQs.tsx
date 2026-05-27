@@ -8,7 +8,8 @@ import {
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { SEO } from "@/components/ui/SEO";
-import { FileText, Clock, Phone, AlertCircle } from "lucide-react";
+import { FileText, Clock, Phone, AlertCircle, Download } from "lucide-react";
+import { printPatientChecklist } from "@/lib/printChecklist";
 
 const faqs = [
   {
@@ -137,6 +138,13 @@ export default function FAQs() {
                 </div>
 
                 <div className="pt-6 border-t border-border flex flex-col gap-3">
+                  <Button
+                    onClick={printPatientChecklist}
+                    className="w-full rounded-full bg-[#2C2825] text-white hover:bg-[#3A3530] gap-2"
+                  >
+                    <Download className="w-4 h-4" />
+                    Download Patient Checklist
+                  </Button>
                   <Link href="/contact">
                     <Button className="w-full rounded-full bg-primary text-white hover:bg-primary/90">
                       Contact us
