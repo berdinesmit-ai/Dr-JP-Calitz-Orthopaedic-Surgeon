@@ -34,3 +34,10 @@ externalPort = 3002
 [[ports]]
 localPort = 19474
 externalPort = 3000
+
+[userenv]
+
+[userenv.shared]
+VITE_EMAILJS_SERVICE_ID = "service_212so49"
+VITE_EMAILJS_TEMPLATE_ID = "template_makkox4"
+VITE_EMAILJS_PUBLIC_KEY = "E4Pgii_rl5BL6FHaj"
