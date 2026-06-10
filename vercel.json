@@ -1,0 +1,5 @@
+{
+  "buildCommand": "pnpm --filter @workspace/dr-jp-calitz run build",
+  "outputDirectory": "artifacts/dr-jp-calitz/dist",
+  "installCommand": "pnpm install"
+}
